@@ -1,0 +1,18 @@
+genrule(
+    name = "examples",
+    srcs = [
+        "examples.tex",
+        "operatorsymbols.sty",
+    ],
+    outs = ["examples.pdf"],
+    cmd = """
+        set -e
+        OUT="$$(pwd)/$@"
+        WORK=$$(mktemp -d)
+        cp $(location examples.tex) $$WORK/
+        cp $(location operatorsymbols.sty) $$WORK/
+        cd $$WORK
+        pdflatex -halt-on-error examples.tex
+        cp examples.pdf "$$OUT"
+    """,
+)

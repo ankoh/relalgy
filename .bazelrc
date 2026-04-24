@@ -1,0 +1,2 @@
+# LaTeX tools (pdflatex) live outside the sandbox PATH
+build --action_env=PATH=/Library/TeX/texbin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin

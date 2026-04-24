@@ -1,0 +1,54 @@
+\documentclass[border=10pt]{standalone}
+
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usetikzlibrary{positioning, calc, fit, backgrounds}
+
+\usepackage{operatorsymbols}
+
+% Colors (from phd-defense palette)
+\definecolor{color-vanilla-join}{RGB}{253,180,98}
+\definecolor{color-vanilla-group}{RGB}{255,237,111}
+\definecolor{color-vanilla-b}{RGB}{251,128,114}
+\definecolor{color-scan}{RGB}{170,170,170}
+
+% Styles
+\tikzstyle{pipeline}=[fill=black!8, rounded corners=1mm]
+\tikzstyle{operator}=[rectangle, draw=none, rounded corners=1mm]
+\tikzstyle{edge}=[draw, line width=.1em, color=black]
+\tikzstyle{annotation}=[font=\footnotesize\itshape, text=black!60]
+
+\newcommand{\bigjoin}{\OperatorSymbolsDrawJoinCommandCore{2ex}{\dimexpr\OperatorSymbolsFontSize / 20}{%
+    \draw (LL) -- (UR) -- (LR) -- (UL) -- cycle;}}
+
+\pgfmathsetmacro\vdist{0.7}
+\pgfmathsetmacro\hdist{0.8}
+
+\begin{document}
+
+\begin{tikzpicture}[auto]
+    \pgfdeclarelayer{bg}
+    \pgfdeclarelayer{edges}
+    \pgfsetlayers{bg, edges, main}
+
+    % -------------------------------------------------------
+    % A ⋈ B ⋈ C
+    % -------------------------------------------------------
+    \begin{pgfonlayer}{main}
+        \node [operator] (join1) at (0,0) {$\bigjoin_{c1=a2}$};
+        \node [operator, below right=\vdist and 1.2*\hdist of join1] (join2) {$\bigjoin_{a1=b1}$};
+        \node [operator, below left=\vdist and 0.6*\hdist of join1] (C) {C};
+        \node [operator, below left=\vdist and 0.6*\hdist of join2] (A) {A};
+        \node [operator, below right=\vdist and 0.6*\hdist of join2] (B) {B};
+    \end{pgfonlayer}
+    \begin{pgfonlayer}{edges}
+        \path [edge] (A) -- (join2);
+        \path [edge] (B) -- (join2);
+        \path [edge] (join2) -- (join1);
+        \path [edge] (C) -- (join1);
+    \end{pgfonlayer}
+
+\end{tikzpicture}
+
+\end{document}

@@ -1,0 +1,99 @@
+% Operator Symbol Definitions
+% (c) 2009 Thomas Neumann
+%
+% This file may be distributed and/or modified
+%
+% 1. under the LaTeX Project Public License and/or
+% 2. under the GNU Public License.
+%
+% See the file LICENSE for more details.
+
+\RequirePackage{tikz}
+
+% Helper functions for drawing join symbols
+
+\newlength{\OperatorSymbolsXWidth}
+\newlength{\OperatorSymbolsLineWidth}
+\makeatletter
+\newcommand{\OperatorSymbolsFontSize}{\f@size pt}
+\makeatother
+
+\newcommand{\OperatorSymbolsDrawJoinCommandCore}[3]{%
+   \setlength{\OperatorSymbolsXWidth}{#1}%
+   \setlength{\OperatorSymbolsLineWidth}{#2}%
+   \hspace{0.1\OperatorSymbolsXWidth}%
+   \begin{tikzpicture}[baseline=-0.2\OperatorSymbolsXWidth,line width=#2,line join=round,rounded corners=0]
+      \coordinate (LL) at (0,0);
+      \coordinate (LR) at (1\OperatorSymbolsXWidth,0);
+      \coordinate (UL) at (0,1\OperatorSymbolsXWidth);
+      \coordinate (UR) at (1\OperatorSymbolsXWidth,1\OperatorSymbolsXWidth);
+      \coordinate (C) at (0.5\OperatorSymbolsXWidth,0.5\OperatorSymbolsXWidth);
+      \coordinate (LLL) at (-0.3\OperatorSymbolsXWidth,0);
+      \coordinate (ULL) at (-0.3\OperatorSymbolsXWidth,1\OperatorSymbolsXWidth);
+      \coordinate (LRR) at (1.3\OperatorSymbolsXWidth,0);
+      \coordinate (URR) at (1.3\OperatorSymbolsXWidth,1\OperatorSymbolsXWidth);
+      #3
+   \end{tikzpicture}%
+   \hspace{0.1\OperatorSymbolsXWidth}%
+}
+
+\newcommand{\OperatorSymbolsDrawJoinCommand}[1]{%
+   \ifmmode%
+      \mathchoice%
+         {\OperatorSymbolsDrawJoinCommandCore{1.1ex}{\dimexpr\OperatorSymbolsFontSize / 31}{#1}}%
+         {\OperatorSymbolsDrawJoinCommandCore{1.1ex}{\dimexpr\OperatorSymbolsFontSize / 31}{#1}}%
+         {\OperatorSymbolsDrawJoinCommandCore{0.7ex}{\dimexpr\OperatorSymbolsFontSize / 44}{#1}}%
+         {\OperatorSymbolsDrawJoinCommandCore{0.7ex}{\dimexpr\OperatorSymbolsFontSize / 44}{#1}}%
+   \else%
+      \OperatorSymbolsDrawJoinCommandCore{1.1ex}{\dimexpr\OperatorSymbolsFontSize / 31}{#1}%
+   \fi%
+}
+
+% Operator symbols
+
+\newcommand{\crossproduct}{\OperatorSymbolsDrawJoinCommand{\draw (LL) -- (UR); \draw (UL) -- (LR);}}
+\newcommand{\join}{\OperatorSymbolsDrawJoinCommand{\draw (LL) -- (UR) -- (LR) -- (UL) -- cycle;}}
+\newcommand{\ldjoin}{\OperatorSymbolsDrawJoinCommand{\draw (LL) -- (UR) -- (LR) -- (UL) -- cycle;\fill (LL) -- (C) -- (UL) -- cycle; }}
+\newcommand{\rdjoin}{\OperatorSymbolsDrawJoinCommand{\draw (LL) -- (UR) -- (LR) -- (UL) -- cycle;\fill (LR) -- (C) -- (UR) -- cycle; }}
+\newcommand{\lsemijoin}{\OperatorSymbolsDrawJoinCommand{\draw (UR) -- (LL) -- (UL) -- (LR);}}
+\newcommand{\lsemildjoin}{\OperatorSymbolsDrawJoinCommand{\draw (UR) -- (LL) -- (UL) -- (LR);\fill (LL) -- (C) -- (UL) -- cycle;}}
+\newcommand{\rsemijoin}{\OperatorSymbolsDrawJoinCommand{\draw (UL) -- (LR) -- (UR) -- (LL);}}
+\newcommand{\rsemirdjoin}{\OperatorSymbolsDrawJoinCommand{\draw (UL) -- (LR) -- (UR) -- (LL);\fill (LR) -- (C) -- (UR) -- cycle;}}
+\newcommand{\lantijoin}{\OperatorSymbolsDrawJoinCommand{\draw (LL) -- (C) -- (UL) -- cycle;}}
+\newcommand{\lantildjoin}{\OperatorSymbolsDrawJoinCommand{\draw (LL) -- (C) -- (UL) -- cycle;\fill (LL) -- (C) -- (UL) -- cycle;}}
+\newcommand{\rantijoin}{\OperatorSymbolsDrawJoinCommand{\draw (LR) -- (C) -- (UR) -- cycle;}}
+\newcommand{\rantirdjoin}{\OperatorSymbolsDrawJoinCommand{\draw (LR) -- (C) -- (UR) -- cycle;\fill (LR) -- (C) -- (UR) -- cycle;}}
+\newcommand{\fullouterjoin}{\OperatorSymbolsDrawJoinCommand{\draw (LL) -- (LLL) -- (LL) -- (UR) -- (URR) -- (UR) -- (LR) -- (LRR) -- (LR) -- (UL) -- (ULL) -- (UL) -- cycle;}}
+\newcommand{\louterjoin}{\OperatorSymbolsDrawJoinCommand{\draw (LL) -- (LLL) -- (LL) -- (UR) -- (LR) -- (UL) -- (ULL) -- (UL) -- cycle;}}
+\newcommand{\louterldjoin}{\OperatorSymbolsDrawJoinCommand{\draw (LL) -- (LLL) -- (LL) -- (UR) -- (LR) -- (UL) -- (ULL) -- (UL) -- cycle;\fill (LL) -- (C) -- (UL) -- cycle;}}
+\newcommand{\routerjoin}{\OperatorSymbolsDrawJoinCommand{\draw (LR) -- (LRR) -- (LR) -- (UL) -- (LL) -- (UR) -- (URR) -- (UR) -- cycle;}}
+\newcommand{\routerrdjoin}{\OperatorSymbolsDrawJoinCommand{\draw (LR) -- (LRR) -- (LR) -- (UL) -- (LL) -- (UR) -- (URR) -- (UR) -- cycle;\fill (LR) -- (C) -- (UR) -- cycle;}}
+\newcommand{\singletonscan}{\OperatorSymbolsDrawJoinCommand{\draw (LL) -- (LR) -- (UR) -- (UL) -- cycle;}}
+\newcommand{\bingroup}{\OperatorSymbolsDrawJoinCommand{\draw (LL) -- (C) -- (UL) -- cycle;\draw[line width=1.1\OperatorSymbolsLineWidth] (0.5\OperatorSymbolsXWidth,0) -- (0.5\OperatorSymbolsXWidth,1\OperatorSymbolsXWidth) -- (1\OperatorSymbolsXWidth,1\OperatorSymbolsXWidth) -- (1\OperatorSymbolsXWidth,0.8\OperatorSymbolsXWidth);}}
+\newcommand{\dbingroup}{\OperatorSymbolsDrawJoinCommand{\draw (LL) -- (C) -- (UL) -- cycle;\draw[line width=1.1\OperatorSymbolsLineWidth] (0.5\OperatorSymbolsXWidth,0) -- (0.5\OperatorSymbolsXWidth,1\OperatorSymbolsXWidth) -- (1\OperatorSymbolsXWidth,1\OperatorSymbolsXWidth) -- (1\OperatorSymbolsXWidth,0.8\OperatorSymbolsXWidth);\fill (LL) -- (C) -- (UL) -- cycle;}}
+
+
+% Compatibility definitions, might remove them at some point
+
+\newcommand{\select}{\ensuremath{\sigma}}
+\newcommand{\bypassselect}{\ensuremath{\sigma^\pm}}
+\newcommand{\bypassjoin}{\ensuremath{\join^\pm}}
+\newcommand{\bypasssemijoin}{\ensuremath{\lsemijoin^\pm}}
+
+\newcommand{\map}{\ensuremath{\chi}}
+\newcommand{\proj}{\ensuremath{\Pi}}
+
+\newcommand{\group}{\ensuremath{\Gamma}}
+\newcommand{\unnest}{\ensuremath{\mu}}
+\newcommand{\unnestmap}{\ensuremath{\Upsilon}}
+
+\newcommand{\first}{\ensuremath{\alpha}}
+\newcommand{\tail}{\ensuremath{\tau}}
+\newcommand{\conc}{\ensuremath{\oplus}}
+
+\newcommand{\nin}{\not\in}
+\newcommand{\aggr}{\mbox{\textgoth{A}}}
+\newcommand{\memox}{\mbox{\textgoth{M}}}
+
+\newcommand{\trans}{{\cal T}}
+\newcommand{\constr}{{\cal C}}
